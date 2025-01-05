@@ -1,0 +1,459 @@
+import 'dart:convert';
+import 'package:flutter/widgets.dart';
+import 'package:home_widget/home_widget.dart';
+import 'dart:ui';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import '../Utils/LocalDatabaseService.dart';
+import '../Utils/UnifiedDatabaseService.dart';
+import '../Utils/FirebaseDatabaseService.dart';
+import '../Utils/platform_utils.dart';
+import '../Utils/MarkAsDoneService.dart';
+import '../Utils/WidgetDataNAlarmManager.dart';
+import '../firebase_options.dart';
+
+@pragma('vm:entry-point')
+class HomeWidgetService {
+  static const String appGroupId = 'HomeWidgetPreferences';
+  static const String todayRecordsKey = 'todayRecords';
+  static const String tomorrowRecordsKey = 'tomorrowRecords';  // NEW
+  static const String missedRecordsKey = 'missedRecords';
+  static const String noReminderDateRecordsKey = 'noreminderdate';
+  static const String allDataRecordsKey = 'allRecords';
+  static const String isLoggedInKey = 'isLoggedIn';
+  static const String frequencyDataKey = 'frequencyData';
+  static const String trackingTypesKey = 'trackingTypes';
+  static const String categoriesDataKey = 'categoriesData';
+  static bool _isInitialized = false;
+  static bool _isBackgroundInitialized = false;
+  static final UnifiedDatabaseService _databaseService = UnifiedDatabaseService();
+
+  static Future<void> initialize() async {
+    if (_isInitialized) return;
+
+    try {
+      // Simple initialization (same as main.dart)
+      await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+      await Hive.initFlutter();
+
+      HomeWidget.setAppGroupId(appGroupId);
+      // Set up widget background callback handling
+      HomeWidget.registerInteractivityCallback(backgroundCallback);
+      await _databaseService.initialize();      // Give a small delay for the service to initialize properly
+      await Future.delayed(const Duration(milliseconds: 100));
+
+
+      _isInitialized = true;
+    } catch (e) {
+      if (e.toString().contains('already initialized')) {
+        _isInitialized = true;
+        print('Services already initialized');
+      } else {
+        print('Error initializing HomeWidgetService: $e');
+        throw e;
+      }
+    }
+  }
+
+  // Simplified background initialization - mirrors main.dart approach
+  static Future<void> _initializeBackgroundContext() async {
+    if (_isBackgroundInitialized) return;
+
+    try {
+      // Ensure Flutter engine is initialized for background work
+      WidgetsFlutterBinding.ensureInitialized();
+      DartPluginRegistrant.ensureInitialized();
+
+      // Initialize PlatformUtils
+      PlatformUtils.init();
+
+      // Simple Firebase initialization (same as main.dart)
+      await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+      // Simple Hive initialization (same as main.dart)
+      await Hive.initFlutter();
+
+      // Initialize database services
+      await LocalDatabaseService.initialize();
+
+      _isBackgroundInitialized = true;
+      print('Background context initialized successfully');
+    } catch (e) {
+      if (e.toString().contains('already initialized')) {
+        _isBackgroundInitialized = true;
+        print('Background services already initialized');
+      } else {
+        print('Error initializing background context: $e');
+        _isBackgroundInitialized = false;
+      }
+    }
+  }
+
+  static Future<void> _updateFrequencyNTrackingDataFromService() async {
+    try {
+      final firebaseService = FirebaseDatabaseService();
+      await firebaseService.fetchCustomFrequencies();
+      await firebaseService.fetchCustomTrackingTypes();
+      
+      print('Frequency and tracking types data refreshed and saved');
+    } catch (e) {
+      print('Error updating frequency and tracking types from service: $e');
+    }
+  }
+
+  // This callback will be called when the widget triggers a refresh
+  @pragma('vm:entry-point')
+  static Future<void> backgroundCallback(Uri? uri) async {
+    print('Background callback triggered: ${uri?.host}');
+
+    // Initialize background context
+    await _initializeBackgroundContext();
+    if (!_isBackgroundInitialized) {
+      print('Background initialization failed');
+      await _updateWidgetWithEmptyData();
+      return;
+    }
+
+    if (uri?.host == 'widget_refresh') {
+      try {
+        print('Starting widget background refresh...');
+
+        // Extract requestId from URI if available
+        final requestId = uri?.queryParameters['requestId'] ?? '';
+        print('Widget refresh requestId: $requestId');
+
+        final service = UnifiedDatabaseService();
+        print('UnifiedDatabaseService created');
+
+        await service.initialize();
+        print('Service initialized');
+
+        await service.forceDataReprocessing();
+        _updateFrequencyNTrackingDataFromService();
+        print('Frequency and tracking types updated');
+        print('Data reprocessing completed');
+
+        // Set success result for RefreshService
+        if (requestId.isNotEmpty) {
+          await HomeWidget.saveWidgetData('widget_refresh_result_$requestId', 'SUCCESS');
+          print('Widget refresh result stored for requestId $requestId: SUCCESS');
+        }
+
+        print('Widget background refresh completed with data');
+      } catch (e) {
+        print('Error in background widget refresh: $e');
+        print('Error details: ${e.toString()}');
+
+        // Set error result for RefreshService
+        final requestId = uri?.queryParameters['requestId'] ?? '';
+        if (requestId.isNotEmpty) {
+          await HomeWidget.saveWidgetData('widget_refresh_result_$requestId', 'ERROR:${e.toString()}');
+          print('Widget refresh result stored for requestId $requestId: ERROR:${e.toString()}');
+        }
+      }
+    }
+    else if (uri?.host == 'record_update') {
+      try {
+        print('Starting record update background processing...');
+
+        // Extract parameters from URI
+        final category = uri?.queryParameters['category'] ?? '';
+        final subCategory = uri?.queryParameters['sub_category'] ?? '';
+        final recordTitle = uri?.queryParameters['record_title'] ?? '';
+        final requestId = uri?.queryParameters['requestId'] ?? '';
+        final isSkip = uri?.queryParameters['is_skip']?.toLowerCase() == 'true';
+
+        print('Updating record: $category - $subCategory - $recordTitle (RequestID: $requestId, isSkip: $isSkip)');
+
+        String updateResult = 'SUCCESS';
+
+        try {
+          final service = UnifiedDatabaseService();
+          await service.initialize();
+
+          try {
+            print('All services ready, updating record using MarkAsDoneService...');
+
+            await MarkAsDoneService.markAsDone(
+              context: null, // Background processing - no UI context
+              category: category,
+              subCategory: subCategory,
+              entryTitle: recordTitle,
+              isSkip: isSkip,
+              isWidget: true, // Indicate this is a widget request
+            );
+
+            print('Record update completed successfully using MarkAsDoneService');
+          } catch (e) {
+            updateResult = 'ERROR:${e.toString()}';
+            print('Record update failed: $e');
+          }
+        } catch (e) {
+          print('Error in background record update: $e');
+          updateResult = 'ERROR:${e.toString()}';
+        }
+
+        // Save the result to SharedPreferences for the Android side to read
+        if (requestId.isNotEmpty) {
+          await HomeWidget.saveWidgetData('record_update_result_$requestId', updateResult);
+          print('Update result stored for requestId $requestId: $updateResult');
+        }
+
+      } catch (e) {
+        print('Error in record update background callback: $e');
+
+        // If we have a requestId, save the error result
+        final requestId = uri?.queryParameters['requestId'] ?? '';
+        if (requestId.isNotEmpty) {
+          await HomeWidget.saveWidgetData('record_update_result_$requestId', 'ERROR:${e.toString()}');
+        }
+      }
+    }
+    else if (uri?.host == 'record_create') {
+      try {
+        print('Starting record creation background processing...');
+
+        // Extract parameters from URI query parameters
+        final selectedCategory = uri?.queryParameters['selectedCategory'] ?? '';
+        final selectedCategoryCode = uri?.queryParameters['selectedCategoryCode'] ?? '';
+        final title = uri?.queryParameters['title'] ?? '';
+        final startTimestamp = uri?.queryParameters['startTimestamp'] ?? '';
+        final reminderTime = uri?.queryParameters['reminderTime'] ?? '';
+        final entryType = uri?.queryParameters['entryType'] ?? '';
+        final todayDate = uri?.queryParameters['todayDate'] ?? '';
+        final dateScheduled = uri?.queryParameters['dateScheduled'] ?? '';
+        final description = uri?.queryParameters['description'] ?? '';
+        final recurrenceFrequency = uri?.queryParameters['recurrenceFrequency'] ?? '';
+        final durationDataStr = uri?.queryParameters['durationData'] ?? '{}';
+        final customFrequencyParamsStr = uri?.queryParameters['customFrequencyParams'] ?? '{}';
+        final alarmTypeStr = uri?.queryParameters['alarmType'] ?? '0';
+        final trackDates = uri?.queryParameters['trackDates'] ?? 'last_30';
+        final requestId = uri?.queryParameters['requestId'] ?? '';
+
+        print('Creating record: $selectedCategory - $selectedCategoryCode - $title (RequestID: $requestId)');
+
+        String saveResult = 'SUCCESS';
+
+        try {
+          // Parse JSON data
+          Map<String, dynamic> durationData = {};
+          Map<String, dynamic> customFrequencyParams = {};
+          int alarmType = 0;
+          try {
+            durationData = Map<String, dynamic>.from(json.decode(durationDataStr) as Map);
+            customFrequencyParams = Map<String, dynamic>.from(json.decode(customFrequencyParamsStr) as Map);
+            alarmType = int.tryParse(alarmTypeStr) ?? 0;
+          } catch (e) {
+            print('Error parsing JSON data: $e');
+            saveResult = 'ERROR:Failed to parse save data';
+          }
+
+          if (saveResult == 'SUCCESS') {
+            try {
+              print('Initializing database service for record creation...');
+
+              final service = UnifiedDatabaseService();
+              await service.initialize();
+
+              print('Database service ready, creating record...');
+
+              // Add an extra safety delay to ensure all initialization is complete
+              await Future.delayed(const Duration(milliseconds: 250));
+
+              // Create the record using updateRecordsWithoutContext
+              await service.updateRecordsWithoutContext(
+                selectedCategory,
+                selectedCategoryCode,
+                title,
+                startTimestamp,
+                reminderTime,
+                entryType,
+                todayDate,
+                dateScheduled,
+                description,
+                recurrenceFrequency,
+                durationData,
+                customFrequencyParams,
+                alarmType,
+                trackDates: trackDates,
+              );
+
+              print('Record creation completed successfully');
+
+            } catch (e) {
+              saveResult = 'ERROR:${e.toString()}';
+              print('Record creation failed: $e');
+            }
+          }
+        } catch (e) {
+          print('Error in background record creation: $e');
+          saveResult = 'ERROR:${e.toString()}';
+        }
+
+        // Save the result to SharedPreferences for the Android side to read
+        if (requestId.isNotEmpty) {
+          await HomeWidget.saveWidgetData('record_save_result_$requestId', saveResult);
+          print('Save result stored for requestId $requestId: $saveResult');
+        }
+
+      } catch (e) {
+        print('Error in record creation background callback: $e');
+
+        // If we have a requestId, save the error result
+        final requestId = uri?.queryParameters['requestId'] ?? '';
+        if (requestId.isNotEmpty) {
+          await HomeWidget.saveWidgetData('record_save_result_$requestId', 'ERROR:${e.toString()}');
+        }
+      }
+    }
+  }
+  static Future<void> _updateWidgetWithEmptyData() async {
+    await _ensureInitialized();
+
+    await HomeWidget.saveWidgetData(todayRecordsKey, jsonEncode([]));
+    await HomeWidget.saveWidgetData(tomorrowRecordsKey, jsonEncode([]));  // NEW
+    await HomeWidget.saveWidgetData(missedRecordsKey, jsonEncode([]));
+    await HomeWidget.saveWidgetData(noReminderDateRecordsKey, jsonEncode([]));
+    await HomeWidget.saveWidgetData(allDataRecordsKey, jsonEncode([]));  // NEW
+    await HomeWidget.saveWidgetData('lastUpdated', DateTime.now().millisecondsSinceEpoch);
+    try {
+      await WidgetDataNAlarmManager.scheduleAlarmsNWidgetRefresh();
+      print('HomeWidgetManager: Alarms scheduled successfully via Flutter');
+    } catch (e) {
+      if (e.toString().contains('MissingPluginException')) {
+        print('HomeWidgetManager: Background context detected - native Android will handle alarm scheduling');
+      } else {
+        print('HomeWidgetManager: Error scheduling alarms: $e');
+        rethrow;
+      }
+    }
+  }
+  static Future<void> updateWidgetData(
+      List<Map<String, dynamic>> todayRecords,
+      List<Map<String, dynamic>> tomorrowRecords,  // NEW
+      List<Map<String, dynamic>> missedRecords,
+      List<Map<String, dynamic>> noReminderDateRecords,
+      Map<Object?, Object?> allRecords,  // NEW
+      ) async {
+        try {
+          // Format and save all data categories
+          await HomeWidget.saveWidgetData(
+            todayRecordsKey,
+            jsonEncode(_formatRecords(todayRecords)),
+          );
+
+          await HomeWidget.saveWidgetData(
+            tomorrowRecordsKey,  // NEW
+            jsonEncode(_formatRecords(tomorrowRecords)),
+          );
+
+          await HomeWidget.saveWidgetData(
+            missedRecordsKey,
+            jsonEncode(_formatRecords(missedRecords)),
+          );
+
+          await HomeWidget.saveWidgetData(
+            noReminderDateRecordsKey,
+            jsonEncode(_formatRecords(noReminderDateRecords)),
+          );
+
+          // ADD: Save all records for counter widget selection
+          await HomeWidget.saveWidgetData(
+            allDataRecordsKey,
+            jsonEncode(allRecords),
+          );
+
+          // Add timestamp to update the "last updated" time in widget
+          await HomeWidget.saveWidgetData(
+            'lastUpdated',
+            DateTime.now().millisecondsSinceEpoch,
+          );
+
+          // Request widget update
+
+          try {
+            await WidgetDataNAlarmManager.scheduleAlarmsNWidgetRefresh();
+            print('HomeWidgetManager: Alarms scheduled successfully via Flutter');
+          } catch (e) {
+            if (e.toString().contains('MissingPluginException')) {
+              print('HomeWidgetManager: Background context detected - native Android will handle alarm scheduling');
+            } else {
+              print('HomeWidgetManager: Error scheduling alarms: $e');
+              rethrow;
+            }
+          }
+        } catch (e) {
+          debugPrint('Error updating widget data: $e');
+        }
+  }
+
+  static List<Map<String, dynamic>> _formatRecords(
+      List<Map<String, dynamic>> records) {
+    return records.map((record) {
+      // Return the entire record with all fields
+      // This ensures future additions will be available without code changes
+      Map<String, dynamic> formattedRecord = {};
+
+      // Convert all values to strings for consistency
+      record.forEach((key, value) {
+        formattedRecord[key] = value?.toString() ?? '';
+      });
+
+      return formattedRecord;
+    }).toList();
+  }
+
+
+  static Future<void> _ensureInitialized() async {
+    if (!_isInitialized) {
+      HomeWidget.setAppGroupId(appGroupId);
+      _isInitialized = true;
+    }
+  }
+
+  // Method to update login status in widget
+  static Future<void> updateWidgetLoginStatus(bool isLoggedIn) async {
+    try {
+      await HomeWidget.saveWidgetData(isLoggedInKey, isLoggedIn);
+      if (!isLoggedIn) {
+        // Clear ALL widget data when logging out (records + metadata)
+        await HomeWidget.saveWidgetData(todayRecordsKey, jsonEncode([]));
+        await HomeWidget.saveWidgetData(tomorrowRecordsKey, jsonEncode([]));
+        await HomeWidget.saveWidgetData(missedRecordsKey, jsonEncode([]));
+        await HomeWidget.saveWidgetData(noReminderDateRecordsKey, jsonEncode([]));
+        await HomeWidget.saveWidgetData(allDataRecordsKey, jsonEncode({}));
+        
+        // Clear metadata (frequencies, tracking types, categories)
+        await HomeWidget.saveWidgetData(frequencyDataKey, jsonEncode({}));
+        await HomeWidget.saveWidgetData(trackingTypesKey, jsonEncode([]));
+        await HomeWidget.saveWidgetData(categoriesDataKey, jsonEncode({'subjects': [], 'subCategories': {}}));
+
+        try {
+          await WidgetDataNAlarmManager.cancelAllAlarmsNWidgetData();
+          print('HomeWidgetManager: Alarms cancelled successfully via Flutter');
+        } catch (e) {
+          if (e.toString().contains('MissingPluginException')) {
+            print('HomeWidgetManager: Background context detected - native Android will handle alarm scheduling');
+          } else {
+            print('HomeWidgetManager: Error scheduling alarms: $e');
+            rethrow;
+          }
+        }
+      }
+
+      try {
+        await WidgetDataNAlarmManager.scheduleAlarmsNWidgetRefresh();
+        print('HomeWidgetManager: Alarms scheduled successfully via Flutter');
+      } catch (e) {
+        if (e.toString().contains('MissingPluginException')) {
+          print('HomeWidgetManager: Background context detected - native Android will handle alarm scheduling');
+        } else {
+          print('HomeWidgetManager: Error scheduling alarms: $e');
+          rethrow;
+        }
+      }
+    } catch (e) {
+      print('Error updating widget login status: $e');
+    }
+  }
+}
