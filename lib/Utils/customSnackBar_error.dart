@@ -1,3 +1,4 @@
+﻿// Enhanced error handling
 import 'package:flutter/material.dart';
 
 void customSnackBar_error({
