@@ -1,3 +1,4 @@
+﻿// Navigation logic updates
 import 'package:flutter/material.dart';
 import '../widgets/AnimatedSquareText.dart';
 import '../main.dart';
@@ -172,7 +173,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                             ),
                           ),
                           child: Text(
-                            'Track • Analyze • Improve',
+                            'Track â€¢ Analyze â€¢ Improve',
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontFamily: 'Nunito',
