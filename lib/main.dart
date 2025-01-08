@@ -1,4 +1,4 @@
-import 'dart:ui';
+﻿import 'dart:ui';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -40,6 +40,7 @@ class CachedThemeData {
   });
 }
 
+// Enhanced main entry point
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   PlatformUtils.init();
@@ -629,7 +630,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 Text(
                   filterCount > 0 
                       ? 'Filter ($filterCount)'
-                      : '${getSortDisplayName(sortField)} ${isAscending ? '↑' : '↓'}',
+                      : '${getSortDisplayName(sortField)} ${isAscending ? 'â†‘' : 'â†“'}',
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: filterCount > 0 
                         ? colorScheme.onTertiaryContainer
@@ -686,7 +687,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 ),
                 const SizedBox(width: 4),
                 Text(
-                  '${getSortDisplayName(sortField)} ${isAscending ? '↑' : '↓'}',
+                  '${getSortDisplayName(sortField)} ${isAscending ? 'â†‘' : 'â†“'}',
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: colorScheme.onPrimaryContainer,
                     fontWeight: FontWeight.w500,
