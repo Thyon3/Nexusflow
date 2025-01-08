@@ -1,3 +1,4 @@
+﻿// Updated theme configuration
 import 'package:flutter/material.dart';
 import 'CustomThemeGenerator.dart';
 
