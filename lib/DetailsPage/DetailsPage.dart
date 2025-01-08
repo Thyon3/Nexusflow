@@ -1,3 +1,4 @@
+﻿// UI responsiveness enhancements
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../Utils/UnifiedDatabaseService.dart';
@@ -228,7 +229,7 @@ class _NavigationSidebarState extends State<_NavigationSidebar>
   /// Builds the child widget based on the level
   Widget _buildChild() {
     if (_isTopLevel) {
-      // Categories level → show SubCategories (another NavigationSidebar)
+      // Categories level â†’ show SubCategories (another NavigationSidebar)
       return _NavigationSidebar(
         key: _nestedSidebarKey,
         parentSelection: _selectedItem!,
@@ -236,7 +237,7 @@ class _NavigationSidebarState extends State<_NavigationSidebar>
         onSortingChanged: _onSortingChanged,
       );
     } else {
-      // SubCategories level → show EntryBar
+      // SubCategories level â†’ show EntryBar
       return EntryBar(
         key: _entryBarKey,
         selectedCategory: widget.parentSelection!,
