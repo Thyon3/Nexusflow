@@ -1,3 +1,4 @@
+﻿// Color scheme updates
 import 'package:flutter/material.dart';
 
 class EntryColors {
