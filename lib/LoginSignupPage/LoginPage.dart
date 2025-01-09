@@ -1,4 +1,5 @@
-﻿// Loading indicators added
+﻿// Login UI enhancements
+// Loading indicators added
 import 'package:firebase_auth/firebase_auth.dart' show FirebaseAuthException, UserCredential;
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
