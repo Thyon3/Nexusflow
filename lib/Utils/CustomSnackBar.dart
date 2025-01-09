@@ -1,3 +1,4 @@
+﻿// Error message improvements
 import 'package:flutter/material.dart';
 
 void customSnackBar({
