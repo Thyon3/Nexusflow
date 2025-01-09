@@ -1,3 +1,4 @@
+﻿// Forgot password feature enhanced
 import 'package:firebase_auth/firebase_auth.dart' show FirebaseAuthException;
 import 'package:flutter/material.dart';
 import '../Utils/CustomSnackBar.dart';
