@@ -1,3 +1,4 @@
+﻿// Password validation added
 import 'package:firebase_auth/firebase_auth.dart' show FirebaseAuthException, UserCredential, User;
 import 'package:flutter/material.dart';
 import 'package:revix/Utils/CustomSnackBar.dart';
