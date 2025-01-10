@@ -1,4 +1,5 @@
-﻿// Search functionality added
+﻿// Pull to refresh implemented
+// Search functionality added
 // HomePage layout enhancements
 // Performance optimizations applied
 import 'package:flutter/material.dart';
