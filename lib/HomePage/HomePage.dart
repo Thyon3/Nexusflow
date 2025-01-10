@@ -1,4 +1,5 @@
-﻿// Performance optimizations applied
+﻿// HomePage layout enhancements
+// Performance optimizations applied
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:revix/HomePage/review_calculations.dart';
