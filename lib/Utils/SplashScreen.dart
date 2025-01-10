@@ -1,4 +1,5 @@
-﻿// Navigation logic updates
+﻿// Auto-login feature
+// Navigation logic updates
 import 'package:flutter/material.dart';
 import '../widgets/AnimatedSquareText.dart';
 import '../main.dart';
