@@ -1,4 +1,5 @@
-﻿// HomePage layout enhancements
+﻿// Search functionality added
+// HomePage layout enhancements
 // Performance optimizations applied
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
