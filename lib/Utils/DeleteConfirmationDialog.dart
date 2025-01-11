@@ -1,3 +1,4 @@
+﻿// Task completion toggle
 import 'package:flutter/material.dart';
 import 'UnifiedDatabaseService.dart';
 import 'CustomSnackBar.dart';
