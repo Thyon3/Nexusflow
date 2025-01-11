@@ -1,3 +1,4 @@
+﻿// Category selection enhanced
 import 'package:flutter/material.dart';
 
 class CategoryDropdown extends StatelessWidget {
