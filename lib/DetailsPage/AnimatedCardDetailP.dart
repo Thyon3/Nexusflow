@@ -1,3 +1,4 @@
+﻿// Task editing functionality
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../SchedulePage/RecurrenceGraph.dart';
@@ -93,7 +94,7 @@ class AnimatedCardDetailP extends StatelessWidget {
                                 // Line 1: Category path OR Entry type + Title
                                 showCategoryPath
                                     ? Text(
-                                        '${record['category'] ?? ''} · ${record['sub_category'] ?? ''} · ${record['record_title'] ?? 'Untitled'}',
+                                        '${record['category'] ?? ''} Â· ${record['sub_category'] ?? ''} Â· ${record['record_title'] ?? 'Untitled'}',
                                         style: const TextStyle(
                                           fontWeight: FontWeight.bold,
                                           fontSize: 16,
@@ -115,7 +116,7 @@ class AnimatedCardDetailP extends StatelessWidget {
                                               ),
                                             ),
                                             TextSpan(
-                                              text: ' · ${record['record_title'] ?? 'Untitled'}',
+                                              text: ' Â· ${record['record_title'] ?? 'Untitled'}',
                                               style: TextStyle(
                                                 color: Theme.of(context).textTheme.bodyLarge?.color,
                                                 fontWeight: FontWeight.bold,
@@ -128,7 +129,7 @@ class AnimatedCardDetailP extends StatelessWidget {
                                         overflow: TextOverflow.ellipsis,
                                       ),
                                 const SizedBox(height: 2),
-                                // Usage info: date_initiated · completion · missed
+                                // Usage info: date_initiated Â· completion Â· missed
                                 Row(
                                   children: [
                                     Text(
@@ -139,7 +140,7 @@ class AnimatedCardDetailP extends StatelessWidget {
                                       ),
                                     ),
                                     Text(
-                                      ' · ',
+                                      ' Â· ',
                                       style: TextStyle(
                                         color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.7),
                                         fontSize: 13,
@@ -159,7 +160,7 @@ class AnimatedCardDetailP extends StatelessWidget {
                                       ),
                                     ),
                                     Text(
-                                      ' · ',
+                                      ' Â· ',
                                       style: TextStyle(
                                         color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.7),
                                         fontSize: 13,
