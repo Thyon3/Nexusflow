@@ -1,3 +1,4 @@
+﻿// Image attachment support
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
@@ -256,7 +257,7 @@ class _EntryDetailsModalState extends State<EntryDetailsModal> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '${widget.selectedCategory} · ${widget.selectedCategoryCode} · ${widget.entryTitle}',
+                        '${widget.selectedCategory} Â· ${widget.selectedCategoryCode} Â· ${widget.entryTitle}',
                         style: const TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.bold,
@@ -1353,7 +1354,7 @@ class _EntryDetailsModalState extends State<EntryDetailsModal> {
         return "$count/date";
         
       case 'forever':
-        return "$count/∞";
+        return "$count/âˆž";
         
       default:
         return "$count";
