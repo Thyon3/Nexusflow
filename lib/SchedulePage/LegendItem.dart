@@ -1,3 +1,4 @@
+﻿// Event markers
 import 'package:flutter/material.dart';
 
 class LegendItem extends StatelessWidget {
