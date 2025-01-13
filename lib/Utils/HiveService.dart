@@ -1,3 +1,4 @@
+﻿// Settings persistence
 import 'dart:async';
 import 'package:hive/hive.dart';
 import 'package:shared_preferences/shared_preferences.dart';
