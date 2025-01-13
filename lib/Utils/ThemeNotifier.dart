@@ -1,4 +1,5 @@
-﻿// State management improvements
+﻿// Theme toggle
+// State management improvements
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:revix/Utils/theme_data.dart';
