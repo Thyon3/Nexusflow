@@ -1,3 +1,4 @@
+﻿// Calendar performance
 import 'dart:math';
 import 'package:flutter/material.dart';
 
@@ -289,7 +290,7 @@ class _RecurrenceRadarChartState extends State<RecurrenceRadarChart> with Single
                             final event = displayEvents[index];
                             final totalEvents = displayEvents.length;
 
-                            // Changed from 3π/2 (top) to π/2 (bottom)
+                            // Changed from 3Ï€/2 (top) to Ï€/2 (bottom)
                             final angle = pi / 2 + (index / totalEvents) * 2 * pi;
 
                             // final angle = -pi / 2 + (index / totalEvents) * 2 * pi;
