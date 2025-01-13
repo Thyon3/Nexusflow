@@ -1,4 +1,5 @@
-﻿// Updated theme configuration
+﻿// Dark mode implementation
+// Updated theme configuration
 import 'package:flutter/material.dart';
 import 'CustomThemeGenerator.dart';
 
