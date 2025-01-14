@@ -1,3 +1,4 @@
+﻿// AI chat feature integration
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:revix/AI/gemini_service.dart';
@@ -157,7 +158,7 @@ class ChatPageState extends State<ChatPage> {
       _geminiService = GeminiService(apiKey: apiKey, modelName: selectedModel);
       _aiEnabled = _geminiService!.isAvailable;
       
-      // ✅ API KEY SET - Start fresh conversation with data
+      // âœ… API KEY SET - Start fresh conversation with data
       if (_aiEnabled) {
         await _startNewConversation();
       }
@@ -366,13 +367,13 @@ class ChatPageState extends State<ChatPage> {
       
       String errorMessage;
       if (e.toString().contains('429') || e.toString().contains('quota')) {
-        errorMessage = "⚠️ Rate limit reached. Please wait a moment and try again.";
+        errorMessage = "âš ï¸ Rate limit reached. Please wait a moment and try again.";
       } else if (e.toString().contains('NetworkException') || e.toString().contains('SocketException')) {
-        errorMessage = "⚠️ Network error. Please check your connection and try again.";
+        errorMessage = "âš ï¸ Network error. Please check your connection and try again.";
       } else if (e.toString().contains('API key')) {
-        errorMessage = "⚠️ API key issue. Please check your API key in settings.";
+        errorMessage = "âš ï¸ API key issue. Please check your API key in settings.";
       } else {
-        errorMessage = "⚠️ Something went wrong. Please try again.\n\nError: ${e.toString()}";
+        errorMessage = "âš ï¸ Something went wrong. Please try again.\n\nError: ${e.toString()}";
       }
       
       setState(() {
@@ -414,7 +415,7 @@ class ChatPageState extends State<ChatPage> {
         try {
           _geminiService!.resetChat();
 
-          // ✅ SEND SCHEDULE DATA - This is a new chat
+          // âœ… SEND SCHEDULE DATA - This is a new chat
           final scheduleJson = _scheduleData;
           if (scheduleJson.isNotEmpty && scheduleJson != '{}') {
             await _geminiService!.setScheduleData(scheduleJson);
