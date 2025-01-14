@@ -1,3 +1,4 @@
+﻿// AI response parsing
 class ChatMessage {
   final String text;
   final bool isUser;
