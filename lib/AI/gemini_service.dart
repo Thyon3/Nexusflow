@@ -1,4 +1,5 @@
-﻿// AI prompt handling
+﻿// AI error handling
+// AI prompt handling
 import 'dart:io';
 import 'package:google_generative_ai/google_generative_ai.dart';
 import 'ChatMessage.dart';
