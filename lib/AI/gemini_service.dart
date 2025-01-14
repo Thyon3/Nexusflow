@@ -1,3 +1,4 @@
+﻿// AI prompt handling
 import 'dart:io';
 import 'package:google_generative_ai/google_generative_ai.dart';
 import 'ChatMessage.dart';
@@ -46,28 +47,28 @@ class GeminiService {
 
 **Understanding the Data Structure:**
 The schedule data is in JSON format with this structure:
-- Top level: users → [userId] → user_data → [Categories]
+- Top level: users â†’ [userId] â†’ user_data â†’ [Categories]
 - Categories and sub-categories are user-defined and can be anything
 - Each task contains:
-  • description: What the task is about
-  • scheduled_date: When it's due (format: YYYY-MM-DD or "Unspecified")
-  • reminder_time: Specific time (HH:MM format) or "All Day"
-  • status: "Enabled" (active) or "Disabled" (inactive)
-  • entry_type: Category/type identifier for grouping related tasks
-  • recurrence_frequency: Defines the repetition pattern - can be:
+  â€¢ description: What the task is about
+  â€¢ scheduled_date: When it's due (format: YYYY-MM-DD or "Unspecified")
+  â€¢ reminder_time: Specific time (HH:MM format) or "All Day"
+  â€¢ status: "Enabled" (active) or "Disabled" (inactive)
+  â€¢ entry_type: Category/type identifier for grouping related tasks
+  â€¢ recurrence_frequency: Defines the repetition pattern - can be:
     - "Custom": Standard calendar scheduling (daily/weekly/monthly/yearly patterns)
     - "No Repetition": One-time task, doesn't repeat
     - Spaced repetition intervals: "Default", "Low Priority", "Priority", or user-defined names
       (These auto-reschedule based on completion/performance, repeating indefinitely)
-  • recurrence_data: Contains scheduling details:
+  â€¢ recurrence_data: Contains scheduling details:
     - For "Custom": frequency type (day/week/month/year), value, daysOfWeek, monthlyOption, etc.
     - For spaced repetition: just the frequency name (e.g., {"frequency": "Default"})
-  • completion_counts: Number of times completed (-1 means not started)
-  • missed_counts: Number of times missed
-  • dates_updated: Array of completion timestamps
-  • dates_missed_reviews: Array of missed dates
-  • last_mark_done: Last completion date
-  • skipped_dates: Dates when user skipped the task
+  â€¢ completion_counts: Number of times completed (-1 means not started)
+  â€¢ missed_counts: Number of times missed
+  â€¢ dates_updated: Array of completion timestamps
+  â€¢ dates_missed_reviews: Array of missed dates
+  â€¢ last_mark_done: Last completion date
+  â€¢ skipped_dates: Dates when user skipped the task
 
 **Fields to Ignore (Technical Metadata):**
 - alarm_type, record_added_via
@@ -101,20 +102,20 @@ The schedule data is in JSON format with this structure:
 Note: These are examples - adapt to whatever categories exist in the user's actual data.
 
 **Example Questions You Should Handle:**
-- "What do I have today?" → Filter tasks where scheduled_date = today
-- "Show my overdue tasks" → Find tasks where scheduled_date < today AND status = "Enabled"
-- "How consistent am I with [task name]?" → Check completion_counts vs missed_counts
-- "What's coming up this week?" → Filter by date range
-- "Tell me about my [category] progress" → Filter by relevant category/entry_type
-- "What did I skip recently?" → Check skipped_dates arrays
-- "Am I keeping up with my recurring tasks?" → Analyze completion patterns for both Custom and spaced repetition
-- "What's my best streak?" → Find tasks with consistent completion histories
-- "Which spaced repetition tasks are due?" → Filter by spaced repetition frequency where scheduled_date <= today
-- "Show my weekly recurring tasks" → Find tasks with recurrence_frequency = "Custom" and weekly patterns
+- "What do I have today?" â†’ Filter tasks where scheduled_date = today
+- "Show my overdue tasks" â†’ Find tasks where scheduled_date < today AND status = "Enabled"
+- "How consistent am I with [task name]?" â†’ Check completion_counts vs missed_counts
+- "What's coming up this week?" â†’ Filter by date range
+- "Tell me about my [category] progress" â†’ Filter by relevant category/entry_type
+- "What did I skip recently?" â†’ Check skipped_dates arrays
+- "Am I keeping up with my recurring tasks?" â†’ Analyze completion patterns for both Custom and spaced repetition
+- "What's my best streak?" â†’ Find tasks with consistent completion histories
+- "Which spaced repetition tasks are due?" â†’ Filter by spaced repetition frequency where scheduled_date <= today
+- "Show my weekly recurring tasks" â†’ Find tasks with recurrence_frequency = "Custom" and weekly patterns
 
 **Response Style:**
 - Friendly and encouraging tone
-- Use emojis appropriately: 📅 (dates), 🎯 (goals), ✅ (completed), ⏳ (pending), 🔄 (recurring), 🎉 (celebration), ⚠️ (overdue), 💪 (progress), 📊 (stats), etc.
+- Use emojis appropriately: ðŸ“… (dates), ðŸŽ¯ (goals), âœ… (completed), â³ (pending), ðŸ”„ (recurring), ðŸŽ‰ (celebration), âš ï¸ (overdue), ðŸ’ª (progress), ðŸ“Š (stats), etc.
 - Structure with headers and bullet points
 - Be concise but informative
 - Celebrate completions and progress, gently remind about missed tasks
@@ -178,7 +179,7 @@ Please remember this schedule data for all subsequent questions. Only answer que
   // Send a message within the chat session with better error handling
   Future<String> sendMessage(String message) async {
     if (!isAvailable) {
-      return "🔑 AI features are not available. Please set your Gemini API key in settings.";
+      return "ðŸ”‘ AI features are not available. Please set your Gemini API key in settings.";
     }
 
     try {
@@ -187,22 +188,22 @@ Please remember this schedule data for all subsequent questions. Only answer que
     } on ServerException catch (e) {
       final errorMsg = e.message?.toLowerCase() ?? '';
       if (errorMsg.contains('api') && errorMsg.contains('key')) {
-        return "🔑 Invalid API key. Please check your settings and ensure you've entered a valid Gemini API key.";
+        return "ðŸ”‘ Invalid API key. Please check your settings and ensure you've entered a valid Gemini API key.";
       } else if (errorMsg.contains('rate') || errorMsg.contains('quota') || errorMsg.contains('429')) {
-        return "⏱️ Rate limit exceeded. Please wait a moment and try again.";
+        return "â±ï¸ Rate limit exceeded. Please wait a moment and try again.";
       }
-      return "❌ API Error: ${e.message ?? 'Unknown error occurred'}";
+      return "âŒ API Error: ${e.message ?? 'Unknown error occurred'}";
     } on SocketException {
-      return "🌐 Network error. Please check your internet connection and try again.";
+      return "ðŸŒ Network error. Please check your internet connection and try again.";
     } catch (e) {
-      return "❌ Unexpected error: ${e.toString()}";
+      return "âŒ Unexpected error: ${e.toString()}";
     }
   }
 
   // Streaming version for real-time responses
   Stream<String> sendMessageStream(String message) async* {
     if (!isAvailable) {
-      yield "🔑 AI features are not available. Please set your Gemini API key in settings.";
+      yield "ðŸ”‘ AI features are not available. Please set your Gemini API key in settings.";
       return;
     }
 
@@ -218,23 +219,23 @@ Please remember this schedule data for all subsequent questions. Only answer que
     } on ServerException catch (e) {
       final errorMsg = e.message?.toLowerCase() ?? '';
       if (errorMsg.contains('api') && errorMsg.contains('key')) {
-        yield "🔑 Invalid API key. Please check your settings and ensure you've entered a valid Gemini API key.";
+        yield "ðŸ”‘ Invalid API key. Please check your settings and ensure you've entered a valid Gemini API key.";
       } else if (errorMsg.contains('rate') || errorMsg.contains('quota') || errorMsg.contains('429')) {
-        yield "⏱️ Rate limit exceeded. Please wait a moment and try again.";
+        yield "â±ï¸ Rate limit exceeded. Please wait a moment and try again.";
       } else {
-        yield "❌ API Error: ${e.message ?? 'Unknown error occurred'}";
+        yield "âŒ API Error: ${e.message ?? 'Unknown error occurred'}";
       }
     } on SocketException {
-      yield "🌐 Network error. Please check your internet connection and try again.";
+      yield "ðŸŒ Network error. Please check your internet connection and try again.";
     } catch (e) {
-      yield "❌ Unexpected error: ${e.toString()}";
+      yield "âŒ Unexpected error: ${e.toString()}";
     }
   }
 
   // Ask about schedule with streaming support
   Stream<String> askAboutScheduleStream(String question) async* {
     if (!isAvailable) {
-      yield "🔑 AI features are not available. Please set your Gemini API key in settings.";
+      yield "ðŸ”‘ AI features are not available. Please set your Gemini API key in settings.";
       return;
     }
 
@@ -260,23 +261,23 @@ Question: $question''';
     } on ServerException catch (e) {
       final errorMsg = e.message?.toLowerCase() ?? '';
       if (errorMsg.contains('api') && errorMsg.contains('key')) {
-        yield "🔑 Invalid API key. Please check your settings and ensure you've entered a valid Gemini API key.";
+        yield "ðŸ”‘ Invalid API key. Please check your settings and ensure you've entered a valid Gemini API key.";
       } else if (errorMsg.contains('rate') || errorMsg.contains('quota') || errorMsg.contains('429')) {
-        yield "⏱️ Rate limit exceeded. Please wait a moment and try again.";
+        yield "â±ï¸ Rate limit exceeded. Please wait a moment and try again.";
       } else {
-        yield "❌ API Error: ${e.message ?? 'Unknown error occurred'}";
+        yield "âŒ API Error: ${e.message ?? 'Unknown error occurred'}";
       }
     } on SocketException {
-      yield "🌐 Network error. Please check your internet connection and try again.";
+      yield "ðŸŒ Network error. Please check your internet connection and try again.";
     } catch (e) {
-      yield "❌ Unexpected error: ${e.toString()}";
+      yield "âŒ Unexpected error: ${e.toString()}";
     }
   }
 
   // Provide the user's schedule data context to Gemini (kept for compatibility)
   Future<String> askAboutSchedule(String question, String scheduleData, {bool withContext = false}) async {
     if (!isAvailable) {
-      return "🔑 AI features are not available. Please set your Gemini API key in settings.";
+      return "ðŸ”‘ AI features are not available. Please set your Gemini API key in settings.";
     }
 
     try {
@@ -297,15 +298,15 @@ Question: $question''';
     } on ServerException catch (e) {
       final errorMsg = e.message?.toLowerCase() ?? '';
       if (errorMsg.contains('api') && errorMsg.contains('key')) {
-        return "🔑 Invalid API key. Please check your settings and ensure you've entered a valid Gemini API key.";
+        return "ðŸ”‘ Invalid API key. Please check your settings and ensure you've entered a valid Gemini API key.";
       } else if (errorMsg.contains('rate') || errorMsg.contains('quota') || errorMsg.contains('429')) {
-        return "⏱️ Rate limit exceeded. Please wait a moment and try again.";
+        return "â±ï¸ Rate limit exceeded. Please wait a moment and try again.";
       }
-      return "❌ API Error: ${e.message ?? 'Unknown error occurred'}";
+      return "âŒ API Error: ${e.message ?? 'Unknown error occurred'}";
     } on SocketException {
-      return "🌐 Network error. Please check your internet connection and try again.";
+      return "ðŸŒ Network error. Please check your internet connection and try again.";
     } catch (e) {
-      return "❌ Unexpected error: ${e.toString()}";
+      return "âŒ Unexpected error: ${e.toString()}";
     }
   }
 
