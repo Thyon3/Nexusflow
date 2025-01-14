@@ -1,4 +1,5 @@
-﻿// AI chat feature integration
+﻿// AI chat UI enhancements
+// AI chat feature integration
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:revix/AI/gemini_service.dart';
