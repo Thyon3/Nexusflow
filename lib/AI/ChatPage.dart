@@ -1,4 +1,5 @@
-﻿// AI chat UI enhancements
+﻿// AI loading states
+// AI chat UI enhancements
 // AI chat feature integration
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
