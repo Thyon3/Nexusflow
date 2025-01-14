@@ -1,3 +1,4 @@
+﻿// AI context management
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../Utils/UrlLauncher.dart';
