@@ -1,4 +1,5 @@
-﻿// Home widget support
+﻿// Widget data provider
+// Home widget support
 import 'dart:convert';
 import 'package:flutter/widgets.dart';
 import 'package:home_widget/home_widget.dart';
