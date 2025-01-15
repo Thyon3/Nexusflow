@@ -1,4 +1,5 @@
-﻿// Widget update mechanism
+﻿// Widget refresh
+// Widget update mechanism
 // Notification settings
 // Reminder notifications
 import 'dart:async';
