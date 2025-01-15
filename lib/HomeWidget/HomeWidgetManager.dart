@@ -1,4 +1,5 @@
-﻿// Widget configuration
+﻿// Widget interactions
+// Widget configuration
 // Widget layout design
 // Widget data provider
 // Home widget support
