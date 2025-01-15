@@ -1,4 +1,5 @@
-﻿// Widget layout design
+﻿// Widget configuration
+// Widget layout design
 // Widget data provider
 // Home widget support
 import 'dart:convert';
