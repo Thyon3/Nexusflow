@@ -1,4 +1,5 @@
-﻿// Notification settings
+﻿// Widget update mechanism
+// Notification settings
 // Reminder notifications
 import 'dart:async';
 import 'package:flutter/services.dart';
