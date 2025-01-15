@@ -1,4 +1,5 @@
-﻿// Widget data provider
+﻿// Widget layout design
+// Widget data provider
 // Home widget support
 import 'dart:convert';
 import 'package:flutter/widgets.dart';
