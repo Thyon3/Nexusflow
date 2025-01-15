@@ -1,4 +1,5 @@
-﻿// Widget interactions
+﻿// Widget performance
+// Widget interactions
 // Widget configuration
 // Widget layout design
 // Widget data provider
