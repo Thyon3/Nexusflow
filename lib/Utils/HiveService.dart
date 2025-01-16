@@ -1,4 +1,5 @@
-﻿// Data caching
+﻿// Data model optimization
+// Data caching
 // Settings persistence
 import 'dart:async';
 import 'package:hive/hive.dart';
