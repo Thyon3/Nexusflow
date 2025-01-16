@@ -1,4 +1,5 @@
-﻿// Widget customization
+﻿// Widget themes
+// Widget customization
 // Widget performance
 // Widget interactions
 // Widget configuration
