@@ -1,4 +1,5 @@
-﻿// Database query improvements
+﻿// Sync status indicators
+// Database query improvements
 // Session management improvements
 import 'dart:async';
 import 'dart:convert';
