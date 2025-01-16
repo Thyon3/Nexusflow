@@ -1,4 +1,5 @@
-﻿// Data export
+﻿// Sync conflict resolution
+// Data export
 import 'dart:async';
 import 'dart:convert';
 import 'package:firebase_database/firebase_database.dart';
