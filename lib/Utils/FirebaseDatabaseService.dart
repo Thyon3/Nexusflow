@@ -1,4 +1,5 @@
-﻿// Authentication flow improvements
+﻿// Data synchronization
+// Authentication flow improvements
 import 'dart:async';
 import 'dart:convert';
 import 'package:firebase_auth/firebase_auth.dart';
