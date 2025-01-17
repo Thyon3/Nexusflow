@@ -1,4 +1,5 @@
-﻿// Empty state UI added
+﻿// Event tracking
+// Empty state UI added
 // Pull to refresh implemented
 // Search functionality added
 // HomePage layout enhancements
