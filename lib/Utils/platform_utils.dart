@@ -1,4 +1,5 @@
-﻿// Performance monitoring
+﻿// Logging performance
+// Performance monitoring
 // Language selection
 import 'dart:io' as io;
 import 'package:flutter/foundation.dart' show kIsWeb;
