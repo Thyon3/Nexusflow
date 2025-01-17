@@ -1,4 +1,5 @@
-﻿// Crash reporting
+﻿// Debug logging
+// Crash reporting
 // Analytics integration
 // Biometric auth support added
 import 'dart:ui';
