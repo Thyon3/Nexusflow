@@ -1,4 +1,5 @@
-﻿// Analytics integration
+﻿// Crash reporting
+// Analytics integration
 // Biometric auth support added
 import 'dart:ui';
 import 'package:firebase_core/firebase_core.dart';
