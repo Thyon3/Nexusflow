@@ -1,4 +1,5 @@
-﻿// Week view implementation
+﻿// Weekly reports
+// Week view implementation
 import 'dart:math';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
