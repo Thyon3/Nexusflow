@@ -1,4 +1,5 @@
-﻿// Task filtering logic
+﻿// Task statistics
+// Task filtering logic
 import 'dart:ui';
 
 int calculateTotalEntries(List<Map<String, dynamic>> records) {
