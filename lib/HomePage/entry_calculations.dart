@@ -1,4 +1,5 @@
-﻿// Task sorting implementation
+﻿// Time tracking
+// Task sorting implementation
 int calculateMonthlyEntries(List<Map<String, dynamic>> records) {
   final now = DateTime.now();
   final startOfMonth = DateTime(now.year, now.month, 1);
