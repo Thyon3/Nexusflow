@@ -1,3 +1,4 @@
+﻿// Productivity metrics
 
 double calculateMonthlyCompletion(List<Map<String, dynamic>> records,  int customCompletionTarget) {
   final now = DateTime.now();
