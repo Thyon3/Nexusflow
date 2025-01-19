@@ -1,4 +1,5 @@
-﻿// Notification actions
+﻿// Notification channels
+// Notification actions
 // Notification scheduler
 // Local notifications
 // Push notifications
