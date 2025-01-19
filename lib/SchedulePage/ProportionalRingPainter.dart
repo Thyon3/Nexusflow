@@ -1,4 +1,5 @@
-﻿// Calendar styling
+﻿// Chart rendering optimization
+// Calendar styling
 import 'dart:math';
 import 'package:flutter/material.dart';
 
