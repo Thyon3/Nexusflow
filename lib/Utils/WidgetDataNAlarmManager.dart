@@ -1,4 +1,5 @@
-﻿// Notification scheduler
+﻿// Notification actions
+// Notification scheduler
 // Local notifications
 // Push notifications
 // Notification system
