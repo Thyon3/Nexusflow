@@ -1,4 +1,5 @@
-﻿// Push notifications
+﻿// Local notifications
+// Push notifications
 // Notification system
 // Widget refresh
 // Widget update mechanism
