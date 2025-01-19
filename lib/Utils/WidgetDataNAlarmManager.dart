@@ -1,4 +1,5 @@
-﻿// Notification delivery optimization
+﻿// Notification history
+// Notification delivery optimization
 // Notification channels
 // Notification actions
 // Notification scheduler
