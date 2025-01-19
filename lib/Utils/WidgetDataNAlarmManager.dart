@@ -1,4 +1,5 @@
-﻿// Local notifications
+﻿// Notification scheduler
+// Local notifications
 // Push notifications
 // Notification system
 // Widget refresh
