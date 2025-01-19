@@ -1,4 +1,5 @@
-﻿// Notification channels
+﻿// Notification delivery optimization
+// Notification channels
 // Notification actions
 // Notification scheduler
 // Local notifications
