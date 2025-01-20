@@ -1,4 +1,5 @@
-﻿// Data model optimization
+﻿// Image caching
+// Data model optimization
 // Data caching
 // Settings persistence
 import 'dart:async';
