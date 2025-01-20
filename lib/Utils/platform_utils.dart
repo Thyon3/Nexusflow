@@ -1,4 +1,5 @@
-﻿// Logging performance
+﻿// Image compression
+// Logging performance
 // Performance monitoring
 // Language selection
 import 'dart:io' as io;
