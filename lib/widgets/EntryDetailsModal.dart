@@ -1,4 +1,5 @@
-﻿// Image attachment support
+﻿// Image picker enhancements
+// Image attachment support
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
