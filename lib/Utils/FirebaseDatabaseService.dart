@@ -1,4 +1,5 @@
-﻿// Data synchronization
+﻿// Image upload improvement
+// Data synchronization
 // Authentication flow improvements
 import 'dart:async';
 import 'dart:convert';
