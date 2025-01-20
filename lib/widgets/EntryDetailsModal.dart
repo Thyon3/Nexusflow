@@ -1,4 +1,5 @@
-﻿// Image gallery
+﻿// Image editing
+// Image gallery
 // Image preview
 // Image picker enhancements
 // Image attachment support
