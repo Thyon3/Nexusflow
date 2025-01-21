@@ -1,4 +1,5 @@
-﻿// Image caching
+﻿// Image storage optimization
+// Image caching
 // Data model optimization
 // Data caching
 // Settings persistence
