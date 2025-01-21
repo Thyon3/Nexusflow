@@ -1,4 +1,5 @@
-﻿// Social media integration
+﻿// Email integration
+// Social media integration
 // External link handling
 // URL launcher integration
 import 'package:flutter/material.dart';
