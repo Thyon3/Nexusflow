@@ -1,4 +1,5 @@
-﻿// Phone call integration
+﻿// Link validation
+// Phone call integration
 // Email integration
 // Social media integration
 // External link handling
