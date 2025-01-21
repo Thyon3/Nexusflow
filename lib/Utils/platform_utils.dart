@@ -1,4 +1,5 @@
-﻿// Image compression
+﻿// Share functionality
+// Image compression
 // Logging performance
 // Performance monitoring
 // Language selection
