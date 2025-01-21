@@ -1,4 +1,5 @@
-﻿// Debug logging
+﻿// Deep linking support
+// Debug logging
 // Crash reporting
 // Analytics integration
 // Biometric auth support added
