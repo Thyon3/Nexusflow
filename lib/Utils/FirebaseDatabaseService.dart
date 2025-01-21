@@ -1,4 +1,5 @@
-﻿// Image upload improvement
+﻿// Image deletion
+// Image upload improvement
 // Data synchronization
 // Authentication flow improvements
 import 'dart:async';
