@@ -1,4 +1,5 @@
-﻿// External link handling
+﻿// Social media integration
+// External link handling
 // URL launcher integration
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
