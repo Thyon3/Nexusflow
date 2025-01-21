@@ -1,4 +1,5 @@
-﻿// Image loading optimization
+﻿// Link preview
+// Image loading optimization
 import 'package:flutter/material.dart';
 
 class DescriptionCard extends StatefulWidget {
