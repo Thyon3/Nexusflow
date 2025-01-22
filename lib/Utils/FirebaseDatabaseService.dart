@@ -1,4 +1,5 @@
-﻿// Image deletion
+﻿// File upload
+// Image deletion
 // Image upload improvement
 // Data synchronization
 // Authentication flow improvements
