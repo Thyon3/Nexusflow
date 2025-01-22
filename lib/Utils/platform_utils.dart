@@ -1,4 +1,5 @@
-﻿// Share functionality
+﻿// File picker integration
+// Share functionality
 // Image compression
 // Logging performance
 // Performance monitoring
