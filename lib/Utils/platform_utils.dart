@@ -1,4 +1,5 @@
-﻿// File size limits
+﻿// File operations optimization
+// File size limits
 // File type validation
 // File picker integration
 // Share functionality
