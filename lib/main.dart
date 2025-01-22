@@ -1,4 +1,5 @@
-﻿// Deep linking support
+﻿// Custom URL schemes
+// Deep linking support
 // Debug logging
 // Crash reporting
 // Analytics integration
