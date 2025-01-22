@@ -1,4 +1,5 @@
-﻿// File type validation
+﻿// File size limits
+// File type validation
 // File picker integration
 // Share functionality
 // Image compression
