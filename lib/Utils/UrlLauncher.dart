@@ -1,4 +1,5 @@
-﻿// Link validation
+﻿// Link handling optimization
+// Link validation
 // Phone call integration
 // Email integration
 // Social media integration
