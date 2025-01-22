@@ -1,4 +1,5 @@
-﻿// File upload
+﻿// File download
+// File upload
 // Image deletion
 // Image upload improvement
 // Data synchronization
