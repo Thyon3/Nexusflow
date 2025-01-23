@@ -1,4 +1,5 @@
-﻿// Hive queries
+﻿// Hive encryption
+// Hive queries
 // Hive box management
 // Hive adapters
 // Data models for Hive
