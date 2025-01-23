@@ -1,4 +1,5 @@
-﻿// File management
+﻿// Local storage implementation
+// File management
 // Offline support
 // Data import
 import 'dart:async';
