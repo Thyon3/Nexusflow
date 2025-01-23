@@ -1,4 +1,5 @@
-﻿// Hive encryption
+﻿// Hive performance optimization
+// Hive encryption
 // Hive queries
 // Hive box management
 // Hive adapters
