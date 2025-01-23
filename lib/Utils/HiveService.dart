@@ -1,4 +1,5 @@
-﻿// Hive adapters
+﻿// Hive box management
+// Hive adapters
 // Data models for Hive
 // Hive database integration
 // Image storage optimization
