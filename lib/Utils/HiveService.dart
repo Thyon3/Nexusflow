@@ -1,4 +1,5 @@
-﻿// Data models for Hive
+﻿// Hive adapters
+// Data models for Hive
 // Hive database integration
 // Image storage optimization
 // Image caching
