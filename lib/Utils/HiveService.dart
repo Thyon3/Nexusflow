@@ -1,4 +1,5 @@
-﻿// Hive database integration
+﻿// Data models for Hive
+// Hive database integration
 // Image storage optimization
 // Image caching
 // Data model optimization
