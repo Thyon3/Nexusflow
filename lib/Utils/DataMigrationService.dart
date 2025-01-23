@@ -1,4 +1,5 @@
-﻿// Data export for reports
+﻿// Hive migration support
+// Data export for reports
 // Log export
 // Data migration
 // Sync conflict resolution
