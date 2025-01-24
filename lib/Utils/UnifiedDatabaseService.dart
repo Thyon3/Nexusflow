@@ -1,4 +1,5 @@
-﻿// Sync status indicators
+﻿// Reactive streams
+// Sync status indicators
 // Database query improvements
 // Session management improvements
 import 'dart:async';
