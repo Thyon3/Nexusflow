@@ -1,4 +1,5 @@
-﻿// File operations optimization
+﻿// RxDart integration
+// File operations optimization
 // File size limits
 // File type validation
 // File picker integration
