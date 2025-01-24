@@ -1,4 +1,5 @@
-﻿// Event tracking
+﻿// Stream operators
+// Event tracking
 // Empty state UI added
 // Pull to refresh implemented
 // Search functionality added
