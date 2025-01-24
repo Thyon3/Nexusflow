@@ -1,4 +1,5 @@
-﻿// Stream transformers
+﻿// PublishSubject
+// Stream transformers
 // Theme toggle
 // State management improvements
 import 'dart:async';
