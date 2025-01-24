@@ -1,4 +1,5 @@
-﻿// Log filtering
+﻿// Stream error handling
+// Log filtering
 // Error logging
 // Enhanced error handling
 import 'package:flutter/material.dart';
