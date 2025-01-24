@@ -1,4 +1,5 @@
-﻿// BehaviorSubject
+﻿// ReplaySubject
+// BehaviorSubject
 // Reactive streams
 // Sync status indicators
 // Database query improvements
