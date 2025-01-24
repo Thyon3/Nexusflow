@@ -1,4 +1,5 @@
-﻿// Reactive streams
+﻿// BehaviorSubject
+// Reactive streams
 // Sync status indicators
 // Database query improvements
 // Session management improvements
