@@ -1,4 +1,5 @@
-﻿// ReplaySubject
+﻿// Stream performance
+// ReplaySubject
 // BehaviorSubject
 // Reactive streams
 // Sync status indicators
