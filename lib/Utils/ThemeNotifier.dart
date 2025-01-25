@@ -1,4 +1,5 @@
-﻿// ChangeNotifier implementation
+﻿// ProxyProvider
+// ChangeNotifier implementation
 // Provider state management
 // PublishSubject
 // Stream transformers
