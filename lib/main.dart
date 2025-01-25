@@ -1,4 +1,5 @@
-﻿// Custom URL schemes
+﻿// Stream testing
+// Custom URL schemes
 // Deep linking support
 // Debug logging
 // Crash reporting
