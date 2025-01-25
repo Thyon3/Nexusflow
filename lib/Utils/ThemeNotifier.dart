@@ -1,4 +1,5 @@
-﻿// ProxyProvider
+﻿// State updates optimization
+// ProxyProvider
 // ChangeNotifier implementation
 // Provider state management
 // PublishSubject
