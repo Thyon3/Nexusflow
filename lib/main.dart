@@ -1,4 +1,5 @@
-﻿// Stream testing
+﻿// MultiProvider setup
+// Stream testing
 // Custom URL schemes
 // Deep linking support
 // Debug logging
