@@ -1,4 +1,5 @@
-﻿// Stream performance
+﻿// Stream disposal
+// Stream performance
 // ReplaySubject
 // BehaviorSubject
 // Reactive streams
