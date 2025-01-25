@@ -1,4 +1,5 @@
-﻿// Consumer widgets
+﻿// Selector optimization
+// Consumer widgets
 // Stream operators
 // Event tracking
 // Empty state UI added
