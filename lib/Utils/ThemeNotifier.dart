@@ -1,4 +1,5 @@
-﻿// Provider state management
+﻿// ChangeNotifier implementation
+// Provider state management
 // PublishSubject
 // Stream transformers
 // Theme toggle
