@@ -1,4 +1,5 @@
-﻿// Stream operators
+﻿// Consumer widgets
+// Stream operators
 // Event tracking
 // Empty state UI added
 // Pull to refresh implemented
