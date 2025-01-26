@@ -1,4 +1,5 @@
-﻿// RxDart integration
+﻿// Internationalization support
+// RxDart integration
 // File operations optimization
 // File size limits
 // File type validation
