@@ -1,4 +1,5 @@
-﻿// Date picker improvements
+﻿// Date formatting
+// Date picker improvements
 import 'FirebaseDatabaseService.dart';
 
 class DateNextRecurrence {
