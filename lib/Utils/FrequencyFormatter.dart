@@ -1,3 +1,4 @@
+﻿// Number formatting
 /// Utility class for formatting recurrence frequency into compact display strings.
 /// 
 /// This class handles all frequency types:
@@ -28,10 +29,10 @@ class FrequencyFormatter {
   /// Examples:
   /// - "Daily" for 1 day interval
   /// - "2d" for 2 day interval
-  /// - "1w·Mon" for weekly on Monday
-  /// - "2w·3d" for bi-weekly on 3 days
-  /// - "1m·15th" for monthly on the 15th
-  /// - "1y·Mar25" for yearly on March 25th
+  /// - "1wÂ·Mon" for weekly on Monday
+  /// - "2wÂ·3d" for bi-weekly on 3 days
+  /// - "1mÂ·15th" for monthly on the 15th
+  /// - "1yÂ·Mar25" for yearly on March 25th
   static String format(Map<String, dynamic> record) {
     try {
       final String frequency = record['recurrence_frequency']?.toString() ?? '';
@@ -119,7 +120,7 @@ class FrequencyFormatter {
   }
 
   /// Formats week frequency with selected days.
-  /// Examples: "Weekly", "1w·Mon", "2w·3d"
+  /// Examples: "Weekly", "1wÂ·Mon", "2wÂ·3d"
   static String _formatWeekFrequency(Map<String, dynamic> customParams, int value) {
     final daysOfWeek = customParams['daysOfWeek'];
     
@@ -141,18 +142,18 @@ class FrequencyFormatter {
       return prefix;
     } else if (selectedDayIndices.length == 1) {
       // Single day selected - show day name
-      return '$prefix·${_dayAbbreviations[selectedDayIndices.first]}';
+      return '$prefixÂ·${_dayAbbreviations[selectedDayIndices.first]}';
     } else if (selectedDayIndices.length == 7) {
       // All days selected
-      return '$prefix·All';
+      return '$prefixÂ·All';
     } else {
       // Multiple days - show count
-      return '$prefix·${selectedDayIndices.length}d';
+      return '$prefixÂ·${selectedDayIndices.length}d';
     }
   }
 
   /// Formats month frequency with various options.
-  /// Examples: "Monthly", "1m·15th", "2m·1st Mon", "1m·3dates"
+  /// Examples: "Monthly", "1mÂ·15th", "2mÂ·1st Mon", "1mÂ·3dates"
   static String _formatMonthFrequency(Map<String, dynamic> customParams, int value) {
     final String monthlyOption = customParams['monthlyOption']?.toString() ?? 'day';
     final String prefix = value == 1 ? 'Monthly' : '${value}m';
@@ -160,22 +161,22 @@ class FrequencyFormatter {
     switch (monthlyOption) {
       case 'day':
         final int dayOfMonth = _safeIntParse(customParams['dayOfMonth'], 1);
-        return '$prefix·${ordinal(dayOfMonth)}';
+        return '$prefixÂ·${ordinal(dayOfMonth)}';
         
       case 'weekday':
         final int weekOfMonth = _safeIntParse(customParams['weekOfMonth'], 1);
         final String dayOfWeek = customParams['dayOfWeek']?.toString() ?? 'Monday';
         final String dayAbbr = getDayAbbreviation(dayOfWeek);
-        return '$prefix·${ordinal(weekOfMonth)}$dayAbbr';
+        return '$prefixÂ·${ordinal(weekOfMonth)}$dayAbbr';
         
       case 'dates':
         final selectedDates = customParams['selectedDates'];
         if (selectedDates is List && selectedDates.isNotEmpty) {
           if (selectedDates.length == 1) {
             final int day = _safeIntParse(selectedDates.first, 1);
-            return '$prefix·${ordinal(day)}';
+            return '$prefixÂ·${ordinal(day)}';
           } else {
-            return '$prefix·${selectedDates.length}dates';
+            return '$prefixÂ·${selectedDates.length}dates';
           }
         }
         return prefix;
@@ -186,7 +187,7 @@ class FrequencyFormatter {
   }
 
   /// Formats year frequency with various options.
-  /// Examples: "Yearly", "1y·Mar25", "2y·3mo", "1y·1st Mon"
+  /// Examples: "Yearly", "1yÂ·Mar25", "2yÂ·3mo", "1yÂ·1st Mon"
   static String _formatYearFrequency(Map<String, dynamic> customParams, int value) {
     final String yearlyOption = customParams['yearlyOption']?.toString() ?? 'day';
     final selectedMonths = customParams['selectedMonths'];
@@ -207,18 +208,18 @@ class FrequencyFormatter {
         final int monthDay = _safeIntParse(customParams['monthDay'], 1);
         if (selectedMonthIndices.length == 1) {
           // Single month - show month name and day
-          return '$prefix·${_monthAbbreviations[selectedMonthIndices.first]}$monthDay';
+          return '$prefixÂ·${_monthAbbreviations[selectedMonthIndices.first]}$monthDay';
         } else if (selectedMonthIndices.length > 1) {
           // Multiple months - show count
-          return '$prefix·${selectedMonthIndices.length}mo';
+          return '$prefixÂ·${selectedMonthIndices.length}mo';
         }
-        return '$prefix·${ordinal(monthDay)}';
+        return '$prefixÂ·${ordinal(monthDay)}';
         
       case 'weekday':
         final int weekOfYear = _safeIntParse(customParams['weekOfYear'], 1);
         final String dayOfWeekForYear = customParams['dayOfWeekForYear']?.toString() ?? 'Monday';
         final String dayAbbr = getDayAbbreviation(dayOfWeekForYear);
-        return '$prefix·${ordinal(weekOfYear)}$dayAbbr';
+        return '$prefixÂ·${ordinal(weekOfYear)}$dayAbbr';
         
       default:
         return prefix;
