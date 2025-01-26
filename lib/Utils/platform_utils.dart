@@ -1,4 +1,5 @@
-﻿// Currency formatting
+﻿// Locale detection
+// Currency formatting
 // Internationalization support
 // RxDart integration
 // File operations optimization
