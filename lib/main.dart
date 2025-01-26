@@ -1,4 +1,5 @@
-﻿// State debugging
+﻿// Locale switching
+// State debugging
 // MultiProvider setup
 // Stream testing
 // Custom URL schemes
