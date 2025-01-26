@@ -1,4 +1,5 @@
-﻿// Internationalization support
+﻿// Currency formatting
+// Internationalization support
 // RxDart integration
 // File operations optimization
 // File size limits
