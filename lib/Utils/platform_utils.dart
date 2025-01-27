@@ -1,4 +1,5 @@
-﻿// Localization optimization
+﻿// UUID generation
+// Localization optimization
 // Locale detection
 // Currency formatting
 // Internationalization support
