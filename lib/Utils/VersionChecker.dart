@@ -1,3 +1,4 @@
+﻿// Package info integration
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -32,9 +33,9 @@ class VersionInfo {
     
     // Determine update type based on description content
     UpdateType type = UpdateType.optional;
-    if (description.contains('🚨 CRITICAL_UPDATE') || description.contains('CRITICAL_UPDATE')) {
+    if (description.contains('ðŸš¨ CRITICAL_UPDATE') || description.contains('CRITICAL_UPDATE')) {
       type = UpdateType.critical;
-    } else if (description.contains('⚠️ IMPORTANT_UPDATE') || description.contains('IMPORTANT_UPDATE')) {
+    } else if (description.contains('âš ï¸ IMPORTANT_UPDATE') || description.contains('IMPORTANT_UPDATE')) {
       type = UpdateType.important;
     }
 
@@ -150,15 +151,15 @@ class VersionChecker {
     switch (versionInfo.type) {
       case UpdateType.critical:
         titleColor = Colors.red;
-        titlePrefix = '🚨 Critical Update Required';
+        titlePrefix = 'ðŸš¨ Critical Update Required';
         isDismissible = false;
         break;
       case UpdateType.important:
         titleColor = Colors.orange;
-        titlePrefix = '⚠️ Important Update Available';
+        titlePrefix = 'âš ï¸ Important Update Available';
         break;
       case UpdateType.optional:
-        titlePrefix = '✨ New Version Available';
+        titlePrefix = 'âœ¨ New Version Available';
         break;
     }
 
@@ -315,9 +316,9 @@ class VersionChecker {
   /// Clean up release notes for better display
   static String _cleanupReleaseNotes(String description) {
     return description
-        .replaceAll('🚨 CRITICAL_UPDATE', '')
-        .replaceAll('⚠️ IMPORTANT_UPDATE', '')
-        .replaceAll('✨ OPTIONAL_UPDATE', '')
+        .replaceAll('ðŸš¨ CRITICAL_UPDATE', '')
+        .replaceAll('âš ï¸ IMPORTANT_UPDATE', '')
+        .replaceAll('âœ¨ OPTIONAL_UPDATE', '')
         .replaceAll('CRITICAL_UPDATE', '')
         .replaceAll('IMPORTANT_UPDATE', '')
         .replaceAll('OPTIONAL_UPDATE', '')
