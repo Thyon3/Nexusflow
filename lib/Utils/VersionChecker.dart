@@ -1,4 +1,5 @@
-﻿// Package info integration
+﻿// Version checking
+// Package info integration
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
