@@ -1,4 +1,5 @@
-﻿// Locale detection
+﻿// Localization optimization
+// Locale detection
 // Currency formatting
 // Internationalization support
 // RxDart integration
