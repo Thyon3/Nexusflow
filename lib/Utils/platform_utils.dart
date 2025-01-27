@@ -1,4 +1,5 @@
-﻿// UUID generation
+﻿// ID validation
+// UUID generation
 // Localization optimization
 // Locale detection
 // Currency formatting
