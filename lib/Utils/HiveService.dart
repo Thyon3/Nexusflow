@@ -1,4 +1,5 @@
-﻿// State persistence
+﻿// API caching
+// State persistence
 // Hive backup
 // Hive performance optimization
 // Hive encryption
