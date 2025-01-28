@@ -1,4 +1,5 @@
-﻿// Timeout configuration
+﻿// API calls optimization
+// Timeout configuration
 // Retry logic
 // API error handling
 // Response handling
