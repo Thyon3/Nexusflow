@@ -1,4 +1,5 @@
-﻿// API service
+﻿// Request interceptors
+// API service
 // AI API optimization
 // AI error handling
 // AI prompt handling
