@@ -1,4 +1,5 @@
-﻿// API error handling
+﻿// Retry logic
+// API error handling
 // Response handling
 // Request interceptors
 // API service
