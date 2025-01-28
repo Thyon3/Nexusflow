@@ -1,4 +1,5 @@
-﻿// Request interceptors
+﻿// Response handling
+// Request interceptors
 // API service
 // AI API optimization
 // AI error handling
