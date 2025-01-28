@@ -1,4 +1,5 @@
-﻿// ID generation optimization
+﻿// HTTP client integration
+// ID generation optimization
 // ID validation
 // UUID generation
 // Localization optimization
