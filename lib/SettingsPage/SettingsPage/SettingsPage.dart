@@ -1,4 +1,5 @@
-﻿// Notification preferences
+﻿// App info display
+// Notification preferences
 // SettingsPage layout
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
