@@ -1,4 +1,5 @@
-﻿// File attachment UI
+﻿// Markdown preview
+// File attachment UI
 // File preview
 // Image editing
 // Image gallery
