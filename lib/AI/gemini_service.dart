@@ -1,4 +1,5 @@
-﻿// API calls optimization
+﻿// API mocking
+// API calls optimization
 // Timeout configuration
 // Retry logic
 // API error handling
