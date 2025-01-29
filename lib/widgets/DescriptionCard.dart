@@ -1,4 +1,5 @@
-﻿// Markdown styling
+﻿// Markdown syntax highlighting
+// Markdown styling
 // Markdown rendering
 // Link preview
 // Image loading optimization
