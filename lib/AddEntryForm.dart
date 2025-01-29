@@ -1,4 +1,5 @@
-﻿// Markdown editor
+﻿// Markdown templates
+// Markdown editor
 // Data validation
 // Form validation improvements
 // Time picker added
