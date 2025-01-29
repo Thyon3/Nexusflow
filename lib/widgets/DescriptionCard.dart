@@ -1,4 +1,5 @@
-﻿// Markdown rendering
+﻿// Markdown styling
+// Markdown rendering
 // Link preview
 // Image loading optimization
 import 'package:flutter/material.dart';
