@@ -1,4 +1,5 @@
-﻿// Monthly summaries
+﻿// Table calendar integration
+// Monthly summaries
 // Month view added
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
