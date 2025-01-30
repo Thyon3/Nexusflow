@@ -1,4 +1,5 @@
-﻿// Multi-day events
+﻿// Calendar gestures
+// Multi-day events
 // Event selection
 // Table calendar integration
 // Monthly summaries
