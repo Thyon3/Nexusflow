@@ -1,4 +1,5 @@
-﻿// Table calendar integration
+﻿// Event selection
+// Table calendar integration
 // Monthly summaries
 // Month view added
 import 'package:flutter/material.dart';
