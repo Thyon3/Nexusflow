@@ -1,4 +1,5 @@
-﻿// Markdown templates
+﻿// Markdown shortcuts
+// Markdown templates
 // Markdown editor
 // Data validation
 // Form validation improvements
