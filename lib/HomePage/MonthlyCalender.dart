@@ -1,4 +1,5 @@
-﻿// Calendar gestures
+﻿// Calendar rendering optimization
+// Calendar gestures
 // Multi-day events
 // Event selection
 // Table calendar integration
