@@ -1,4 +1,5 @@
-﻿// Event selection
+﻿// Multi-day events
+// Event selection
 // Table calendar integration
 // Monthly summaries
 // Month view added
