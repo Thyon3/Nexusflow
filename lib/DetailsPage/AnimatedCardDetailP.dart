@@ -1,4 +1,5 @@
-﻿// Task editing functionality
+﻿// Calendar animations
+// Task editing functionality
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../SchedulePage/RecurrenceGraph.dart';
