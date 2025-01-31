@@ -1,4 +1,5 @@
-﻿// Integration tests
+﻿// Test coverage
+// Integration tests
 // Comprehensive testing
 // Locale switching
 // State debugging
