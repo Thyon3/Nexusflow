@@ -1,4 +1,5 @@
-﻿// Comprehensive testing
+﻿// Integration tests
+// Comprehensive testing
 // Locale switching
 // State debugging
 // MultiProvider setup
