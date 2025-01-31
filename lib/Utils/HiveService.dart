@@ -1,4 +1,5 @@
-﻿// API caching
+﻿// Calendar persistence
+// API caching
 // State persistence
 // Hive backup
 // Hive performance optimization
