@@ -1,4 +1,5 @@
-﻿// Calendar persistence
+﻿// Mock data
+// Calendar persistence
 // API caching
 // State persistence
 // Hive backup
