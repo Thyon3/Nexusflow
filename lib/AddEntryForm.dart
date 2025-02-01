@@ -1,4 +1,5 @@
-﻿// Markdown shortcuts
+﻿// Usage examples
+// Markdown shortcuts
 // Markdown templates
 // Markdown editor
 // Data validation
