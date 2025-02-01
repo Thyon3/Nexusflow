@@ -1,4 +1,5 @@
-﻿// Test coverage
+﻿// CI/CD pipeline
+// Test coverage
 // Integration tests
 // Comprehensive testing
 // Locale switching
