@@ -1,4 +1,5 @@
-﻿// Contribution guidelines
+﻿// Changelog
+// Contribution guidelines
 // Documentation added
 // Final code cleanup
 // CI/CD pipeline
