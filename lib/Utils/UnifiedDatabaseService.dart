@@ -1,4 +1,5 @@
-﻿// Unit tests
+﻿// Code comments
+// Unit tests
 // Unique identifiers
 // Stream disposal
 // Stream performance
