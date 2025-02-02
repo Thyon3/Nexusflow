@@ -1,4 +1,5 @@
-﻿// Changelog
+﻿// Project migration complete
+// Changelog
 // Contribution guidelines
 // Documentation added
 // Final code cleanup
